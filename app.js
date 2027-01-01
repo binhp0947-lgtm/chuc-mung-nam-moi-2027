@@ -848,6 +848,10 @@
     launchBarrage(9);
   });
 
+  document.getElementById('btn-simulate').addEventListener('click', () => {
+    startFiveSecondDemo();
+  });
+
   document.getElementById('btn-finale-more').addEventListener('click', () => {
     launchBarrage(12);
     spawnLantern('Happy New Year 2027!');
