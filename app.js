@@ -714,7 +714,7 @@
 
     // Grand fireworks & lanterns
     launchBarrage(14);
-    ['Chúc Mừng 2027!', 'Vạn Sự Như Ý', 'An Khang Thịnh Vượng', 'Bứt Phá 2027'].forEach(
+    ['Cái Gì Cũng Dư!', 'Làm Bài Dư Giờ', 'Đi Thi Dư Điểm', 'Cuối Tháng Dư Tiền'].forEach(
       (txt, idx) => {
         window.setTimeout(() => spawnLantern(txt), idx * 420);
       }
@@ -732,10 +732,10 @@
       if (customTo || customMsg) {
         finalePersonalWish.textContent = customMsg
           ? `${customTo ? `Gửi ${customTo}: ` : ''}${customMsg}`
-          : `Chúc ${customTo} năm mới 2027 thật rực rỡ, bình an và hạnh phúc!`;
+          : `Chúc ${customTo} năm mới 2027 cái gì cũng dư, thật rực rỡ và bình an!`;
+        finalePersonalWish.hidden = false;
       } else {
-        finalePersonalWish.textContent =
-          'Vạn Sự Như Ý • An Khang Thịnh Vượng • Bứt Phá Mọi Giới Hạn!';
+        finalePersonalWish.hidden = true;
       }
 
       finaleOverlay.hidden = false;
@@ -808,6 +808,26 @@
     if (diff <= 0) {
       triggerCelebration(true);
       return;
+    }
+
+    // Tự động hiện đếm ngược 5 giây cuối cùng trước giao thừa rồi bung lời chúc 2027
+    if (diff <= 5500) {
+      const secLeft = Math.ceil(diff / 1000);
+      finaleOverlay.hidden = false;
+      finaleCountdownStage.hidden = false;
+      finaleBoomStage.hidden = true;
+      finaleOverlay.style.zIndex = '35';
+      canvas.style.zIndex = '36';
+      if (finaleBigNum.textContent !== String(secLeft)) {
+        finaleBigNum.textContent = String(secLeft);
+        finaleBigNum.style.animation = 'none';
+        void finaleBigNum.offsetWidth;
+        finaleBigNum.style.animation = '';
+        launchRocket();
+        if (soundEngine.enabled) {
+          soundEngine.playChime(440 + (5 - secLeft) * 70);
+        }
+      }
     }
 
     const days = Math.floor(diff / 86400000);
