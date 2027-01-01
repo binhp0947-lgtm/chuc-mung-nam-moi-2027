@@ -670,7 +670,7 @@
   // =========================
   // 3. COUNTDOWN TO 2027
   // =========================
-  const targetDate = new Date('2027-01-01T00:00:00+07:00').getTime();
+  const targetDate = new Date('2027-02-06T00:00:00+07:00').getTime();
   const elDays = document.getElementById('cd-days');
   const elHours = document.getElementById('cd-hours');
   const elMins = document.getElementById('cd-mins');
@@ -709,7 +709,7 @@
     elHours.textContent = '00';
     elMins.textContent = '00';
     elSecs.textContent = '00';
-    elHeading.textContent = 'Khoảnh khắc 2027 đã điểm!';
+    elHeading.textContent = 'Giao thừa Tết Đinh Mùi 2027 đã điểm!';
     elCelebration.hidden = false;
 
     // Grand fireworks & lanterns
@@ -796,7 +796,7 @@
     canvas.style.zIndex = '0';
     if (resetCountdown) {
       celebrated = false;
-      elHeading.textContent = 'Đếm ngược đến giao thừa 2027';
+      elHeading.textContent = 'Đếm ngược đến giao thừa Tết Nguyên Đán Đinh Mùi 2027 (06/02/2027)';
       elCelebration.hidden = true;
       updateCountdown();
     }
