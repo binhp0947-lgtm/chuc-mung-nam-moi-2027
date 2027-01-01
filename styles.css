@@ -479,6 +479,74 @@ html[data-theme="tet"] .top-bar {
   animation: pulseGlow 1.8s ease-in-out infinite;
 }
 
+.finale-prime-box {
+  padding: 1.15rem 1.4rem;
+  background: rgba(12, 16, 38, 0.72);
+  border: 1px solid rgba(255, 209, 102, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  max-width: 640px;
+}
+
+.finale-prime-lead {
+  margin: 0;
+  font-size: clamp(0.95rem, 2vw, 1.08rem);
+  color: var(--muted);
+}
+
+.finale-prime-lead strong {
+  color: var(--gold);
+}
+
+.finale-prime-headline {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  font-weight: 800;
+  color: #fff3b0;
+  letter-spacing: 0.04em;
+}
+
+.finale-prime-lines {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: 0.2rem;
+}
+
+.prime-tag {
+  padding: 0.5rem 0.9rem;
+  background: rgba(255, 209, 102, 0.14);
+  border: 1px solid var(--gold);
+  color: var(--text);
+  font-size: 0.96rem;
+  font-weight: 600;
+  opacity: 0;
+  animation: primeReveal 0.55s ease-out forwards;
+}
+
+.prime-tag strong {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.prime-tag:nth-child(1) { animation-delay: 0.35s; }
+.prime-tag:nth-child(2) { animation-delay: 0.85s; }
+.prime-tag:nth-child(3) { animation-delay: 1.35s; }
+
+@keyframes primeReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .finale-wish {
   margin: 0.2rem 0 0.6rem;
   font-size: clamp(1rem, 2.3vw, 1.25rem);
